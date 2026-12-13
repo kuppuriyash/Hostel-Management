@@ -1,0 +1,117 @@
+:root {
+  --sidebar-width: 240px;
+}
+
+body {
+  background: #f4f6fb;
+  color: #1f2937;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-body {
+  display: flex;
+  flex: 1;
+  min-height: calc(100vh - 60px);
+}
+
+.app-sidebar {
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  background: #ffffff;
+  transition: transform 0.2s ease;
+  border-right: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.app-main {
+  flex: 1;
+  overflow: auto;
+}
+
+/* Mobile sidebar toggling */
+@media (max-width: 991px) {
+  .app-sidebar {
+    position: fixed;
+    z-index: 1050;
+    top: 60px;
+    bottom: 0;
+    transform: translateX(-100%);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+  }
+
+  .app-sidebar.open {
+    transform: translateX(0);
+  }
+}
+
+.sidebar {
+  height: 100%;
+  padding-bottom: 2rem;
+}
+
+.sidebar-brand {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.sidebar .nav-link {
+  color: #4b5563;
+  font-weight: 500;
+}
+
+.sidebar .nav-link.active,
+.sidebar .nav-link:hover {
+  background: rgba(59, 130, 246, 0.08);
+  color: #1d4ed8;
+}
+
+.icon-box {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.table-responsive {
+  background: #ffffff;
+}
+
+.table-responsive table {
+  border-collapse: separate;
+  border-spacing: 0 0.45rem;
+}
+
+.table-responsive tbody tr {
+  background: #ffffff;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+
+.table-responsive tbody tr:hover {
+  transform: translateY(-1px);
+  transition: transform 0.15s ease;
+}
+
+.table-responsive td,
+.table-responsive th {
+  vertical-align: middle;
+  border-top: none;
+}
+
+.btn:focus {
+  box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.35);
+}
+
+@media (max-width: 767px) {
+  .app-main {
+    padding: 1.5rem 1rem;
+  }
+}

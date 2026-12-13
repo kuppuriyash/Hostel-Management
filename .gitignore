@@ -1,0 +1,34 @@
+# Java
+target/
+bin/
+*.log
+*.class
+
+# Maven
+**/pom.xml.tag
+**/pom.xml.releaseBackup
+**/pom.xml.versionsBackup
+**/pom.xml.next
+**/release.properties
+
+# H2 database files
+data/
+backend/data/
+*.mv.db
+*.trace.db
+
+# Node
+node_modules/
+dist/
+
+# IDE
+.vscode/
+.idea/
+.settings/
+.classpath
+.project
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
